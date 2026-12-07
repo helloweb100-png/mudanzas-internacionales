@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mudanzas Internacionales en Mexicali | Fletes y mudanzas a México y E.U.A.</title>
+<meta name="description" content="Fletes y mudanzas locales, nacionales e internacionales desde Mexicali, B.C. Trámite aduanal, importación y exportación, mini-bodegas. Cotiza por WhatsApp.">
+<meta name="theme-color" content="#0A1230">
+<meta name="robots" content="index, follow">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Mudanzas Internacionales">
+<meta property="og:title" content="Mudanzas Internacionales en Mexicali | Fletes y mudanzas a México y E.U.A.">
+<meta property="og:description" content="Fletes y mudanzas locales, nacionales e internacionales desde Mexicali, B.C. Trámite aduanal, importación y exportación, mini-bodegas.">
+<meta property="og:image" content="assets/img/003-whatsapp-image-20261203-044615.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MovingCompany","name":"Mudanzas Internacionales","description":"Fletes y mudanzas locales, nacionales e internacionales desde Mexicali, B.C., con trámite aduanal, importación, exportación y renta de mini-bodegas.","telephone":"+52 686 554 2700","email":"mudanzasinternacionalesmxl@gmail.com","image":"assets/logo.png","logo":"assets/logo.png","address":{"@type":"PostalAddress","streetAddress":"Calle Pedro F. Pérez #351, Zona Centro","addressLocality":"Mexicali","addressRegion":"Baja California","addressCountry":"MX"},"areaServed":["Mexicali","México","Estados Unidos"],"sameAs":["https://www.facebook.com/mudanzasInternacionales"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Hacen mudanzas a Estados Unidos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Atendemos servicios internacionales, nacionales y locales, en toda la República y en E.U.A."} },
+{"@type":"Question","name":"¿Se encargan del trámite aduanal?","acceptedAnswer":{"@type":"Answer","text":"Sí, ofrecemos trámite aduanal, además de exportación e importación. Cuéntanos qué vas a mover y te orientamos."} },
+{"@type":"Question","name":"¿Cuánto cuesta una mudanza?","acceptedAnswer":{"@type":"Answer","text":"Depende de la distancia, el volumen y el tipo de servicio. Cuéntanos tu caso por WhatsApp y te cotizamos."} },
+{"@type":"Question","name":"¿Mueven carga que no es mudanza?","acceptedAnswer":{"@type":"Answer","text":"Sí: fletes, carga en general y expedición al interior del país."} },
+{"@type":"Question","name":"¿Rentan mini-bodegas?","acceptedAnswer":{"@type":"Answer","text":"Sí. Escríbenos para conocer tamaños y disponibilidad."} },
+{"@type":"Question","name":"¿Dónde están?","acceptedAnswer":{"@type":"Answer","text":"En Calle Pedro F. Pérez #351, Zona Centro, Mexicali, Baja California."} } ]}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- Definiciones SVG compartidas (degradados del camión) -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gBox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25336E"/><stop offset="1" stop-color="#141E52"/></linearGradient>
+    <linearGradient id="gCab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A3D"/><stop offset="1" stop-color="#F05A22"/></linearGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
+<!-- Cargador «Sello de embarque» -->
+<div class="loader" id="loader" role="status" aria-label="Cargando">
+  <span class="loader__half loader__half--l"></span>
+  <span class="loader__half loader__half--r"></span>
+  <div class="loader__stripes" aria-hidden="true"><span class="stripe"></span><span class="stripe s2"></span></div>
+  <div class="loader__content">
+    <div class="loader__seal">
+      <svg viewBox="0 0 140 140" class="loader__ring" aria-hidden="true">
+        <g class="loader__ticks"></g>
+        <circle cx="70" cy="70" r="60" class="loader__track"/>
+        <circle cx="70" cy="70" r="60" class="loader__arc" pathLength="100"/>
+      </svg>
+      <span class="loader__plate"><img src="assets/favicon.png" alt="" width="46" height="50"></span>
+    </div>
+    <p class="loader__label mono">CARGANDO RUTA <b id="loaderPct">000%</b></p>
+    <p class="loader__status mono" id="loaderStatus">Cargando el camión</p>
+  </div>
+  <div class="loader__road" aria-hidden="true"><span class="loader__truck" data-mini></span></div>
+</div>
+
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progBar"></div><span class="progress__truck" id="progTruck" data-mini></span></div>
+<nav class="dots" id="dots" aria-label="Secciones de la página">
+  <a href="#inicio" data-dot="inicio"><span>Inicio</span></a>
+  <a href="#servicios" data-dot="servicios"><span>Servicios</span></a>
+  <a href="#cobertura" data-dot="cobertura"><span>Cobertura</span></a>
+  <a href="#flota" data-dot="flota"><span>Flota</span></a>
+  <a href="#bodegas" data-dot="bodegas"><span>Mini-bodegas</span></a>
+  <a href="#proceso" data-dot="proceso"><span>Proceso</span></a>
+  <a href="#porque" data-dot="porque"><span>Por qué</span></a>
+  <a href="#sede" data-dot="sede"><span>Sede</span></a>
+  <a href="#faq" data-dot="faq"><span>Preguntas</span></a>
+  <a href="#contacto" data-dot="contacto"><span>Contacto</span></a>
+</nav>
+
+<header class="header" id="header">
+  <div class="header__in">
+    <a class="brand" href="#inicio" aria-label="Mudanzas Internacionales, ir al inicio">
+      <span class="brand__plate"><img src="assets/logo.png" alt="Logo de Mudanzas Internacionales" width="61" height="30"></span>
+      <span class="brand__name">Mudanzas Internacionales</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#servicios">Servicios</a><a href="#cobertura">Cobertura</a><a href="#flota">Flota</a><a href="#bodegas">Mini-bodegas</a><a href="#proceso">Proceso</a><a href="#sede">Sede</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn--sm btn--primary header__cta" href="#contacto" data-wa="Hola, quiero cotizar mi mudanza">Quiero cotizar</a>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu__nav" aria-label="Menú móvil">
+    <a href="#servicios" style="--i:0">Servicios</a>
+    <a href="#cobertura" style="--i:1">Cobertura</a>
+    <a href="#flota" style="--i:2">Flota</a>
+    <a href="#bodegas" style="--i:3">Mini-bodegas</a>
+    <a href="#proceso" style="--i:4">Proceso</a>
+    <a href="#sede" style="--i:5">Sede</a>
+    <a href="#contacto" style="--i:6">Contacto</a>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn--primary" href="#contacto" data-wa="Hola, quiero cotizar mi mudanza">Estoy listo, hablemos</a>
+    <a class="menu__tel mono" href="tel:+526865542700">686 554 2700</a>
+  </div>
+</div>
+
+<main class="page" id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__sky"></div>
+    <div class="hero__glow"></div>
+    <canvas class="hero__canvas" id="heroCanvas"></canvas>
+    <div class="hero__word" id="heroWord"><span>MIN</span></div>
+    <svg class="dune dune--3" id="dune3" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V120C100 60 200 90 320 110S520 40 640 80 860 140 980 90 1120 60 1200 100V200Z" fill="#17235E"/></svg>
+    <svg class="dune dune--2" id="dune2" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V140C140 90 260 130 380 120S600 70 760 110 1020 150 1200 110V200Z" fill="#111B4F"/></svg>
+    <svg class="dune dune--1" id="dune1" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 200V150C120 120 240 160 400 140S700 110 860 140 1100 160 1200 140V200Z" fill="#0B1338"/></svg>
+    <div class="beam beam--1"></div><div class="beam beam--2"></div>
+    <div class="road3d"><div class="road3d__plane" id="roadPlane"></div></div>
+    <div class="sign sign--1"><span>TODA LA REPÚBLICA</span></div>
+    <div class="sign sign--2"><span>E.U.A.</span></div>
+  </div>
+
+  <div class="hero__rig" id="heroRig" aria-hidden="true">
+    <div class="hero__enter" id="heroEnter">
+      <div class="orbit">
+        <div class="orbit__ring">
+          <div class="orbit__pill" style="--a:0deg"><span>LOCAL</span></div>
+          <div class="orbit__pill" style="--a:120deg"><span>NACIONAL</span></div>
+          <div class="orbit__pill" style="--a:240deg"><span>INTERNACIONAL</span></div>
+        </div>
+      </div>
+      <div class="hero__tilt" id="heroTilt">
+        <svg class="truck" id="heroTruck" viewBox="0 0 520 220" overflow="visible" role="img" aria-label="Camión de mudanzas de caja cerrada">
+          <ellipse cx="260" cy="208" rx="240" ry="9" fill="#000" opacity=".35"/>
+          <g class="speed"><rect x="-70" y="70" width="60" height="4" rx="2" fill="#F05A22"/><rect x="-100" y="100" width="90" height="4" rx="2" fill="#F05A22"/><rect x="-60" y="130" width="50" height="4" rx="2" fill="#FF7A3D"/></g>
+          <rect x="20" y="30" width="330" height="130" rx="10" fill="url(#gBox)"/>
+          <g stroke="#fff" stroke-opacity=".08" stroke-width="3"><path d="M75 36v118M130 36v118M185 36v118M240 36v118M295 36v118"/></g>
+          <rect x="80" y="52" width="190" height="86" rx="12" fill="#fff"/>
+          <image href="assets/logo.png" x="95" y="58" width="160" height="78" preserveAspectRatio="xMidYMid meet"/>
+          <rect x="20" y="158" width="488" height="14" rx="3" fill="#0A1230"/>
+          <path d="M360 60H455Q480 60 492 92L505 128Q508 140 508 150V160H360Z" fill="url(#gCab)"/>
+          <path d="M372 72H448Q462 72 470 94L476 110H372Z" fill="#CFE3FF"/>
+          <polygon class="beam-cone" points="508,134 640,96 640,184 508,148" fill="url(#gBeam)"/>
+          <circle cx="503" cy="140" r="6" fill="#FFE27A"/>
+          <g transform="translate(120 182)"><circle r="28" fill="#10142B"/><circle r="17" fill="#CBD3E8"/><g class="wheel" stroke="#25336E" stroke-width="3"><path d="M0 -15V15M-15 0H15M-10.6 -10.6 10.6 10.6M-10.6 10.6 10.6 -10.6"/></g><circle r="4" fill="#25336E"/></g>
+          <g transform="translate(430 182)"><circle r="28" fill="#10142B"/><circle r="17" fill="#CBD3E8"/><g class="wheel" stroke="#25336E" stroke-width="3"><path d="M0 -15V15M-15 0H15M-10.6 -10.6 10.6 10.6M-10.6 10.6 10.6 -10.6"/></g><circle r="4" fill="#25336E"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__inner" id="heroText">
+    <p class="eyebrow mono" data-in style="--d:.0s"><i class="dot-live"></i>MEXICALI, B.C. · FLETES Y MUDANZAS</p>
+    <h1 id="hero-title" class="hero__title">
+      <span class="ln"><span class="ln__in" data-in-line>Mudanzas que</span></span>
+      <span class="ln"><span class="ln__in grad" data-in-line>cruzan</span></span>
+      <span class="ln"><span class="ln__in" data-in-line>fronteras.</span></span>
+    </h1>
+    <p class="lead hero__sub" data-in>Fletes y mudanzas <span class="slot" id="slot" aria-live="off"><span class="slot__list"><b>locales</b><b>nacionales</b><b>internacionales</b></span></span> desde Mexicali, con trámite aduanal y todo el papeleo, para que tu vida llegue completa a cualquier punto de la República y a Estados Unidos.</p>
+    <div class="hero__ctas" data-in>
+      <a class="btn btn--primary btn--lg" href="#contacto" data-wa="Hola, quiero cotizar mi mudanza"><span>Quiero mi cotización</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a class="btn btn--ghost btn--lg" href="#proceso">Estoy listo, muéstrame cómo</a>
+    </div>
+    <p class="hero__micro" data-in>Cuéntanos tu mudanza y te respondemos por WhatsApp.</p>
+  </div>
+  <a class="scrollcue mono" href="#manifiesto" aria-label="Deslizar hacia abajo"><span>DESLIZA</span><i></i></a>
+</section>
+
+<!-- ============ CINTA ============ -->
+<div class="band-wrap" aria-label="Servicios principales">
+  <div class="band">
+    <div class="band__in" id="bandIn">
+      <div class="marq marq--solid" aria-hidden="true"><div class="marq__track"><span>FLETES <em>✶</em> MUDANZAS LOCALES <em>✶</em> NACIONALES <em>✶</em> INTERNACIONALES <em>✶</em> TRÁMITE ADUANAL <em>✶</em> </span><span>FLETES <em>✶</em> MUDANZAS LOCALES <em>✶</em> NACIONALES <em>✶</em> INTERNACIONALES <em>✶</em> TRÁMITE ADUANAL <em>✶</em> </span></div></div>
+      <div class="marq marq--outline marq--rev" aria-hidden="true"><div class="marq__track"><span>IMPORTACIÓN <em>✶</em> EXPORTACIÓN <em>✶</em> CARGA EN GENERAL <em>✶</em> MINI-BODEGAS <em>✶</em> MEXICALI, B.C. <em>✶</em> </span><span>IMPORTACIÓN <em>✶</em> EXPORTACIÓN <em>✶</em> CARGA EN GENERAL <em>✶</em> MINI-BODEGAS <em>✶</em> MEXICALI, B.C. <em>✶</em> </span></div></div>
+      <p class="sr-only">Fletes, mudanzas locales, nacionales e internacionales, trámite aduanal, importación, exportación, carga en general y mini-bodegas en Mexicali, B.C.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MANIFIESTO ============ -->
+<section class="manifest section--light" id="manifiesto" aria-labelledby="manifest-title">
+  <div class="container">
+    <p class="label mono" data-reveal="up">01 / MANIFIESTO</p>
+    <h2 id="manifest-title" class="sr-only">Una mudanza es mover tu historia</h2>
+    <p class="manifest__text" id="manifestText">Una mudanza no es mover cosas: es mover tu <span class="u">historia</span><span class="pill" aria-hidden="true"><img src="https://images.pexels.com/photos/7464712/pexels-photo-7464712.jpeg?auto=compress&cs=tinysrgb&w=600" alt="" width="120" height="80" loading="lazy"></span>. El sillón de las tardes, la mesa de las cenas, cada caja marcada “cocina”. Las subimos al <span class="u2">camión</span><span class="pill" aria-hidden="true"><img src="assets/img/004-whatsapp-image-20261203-044729.jpg" alt="" width="120" height="80" loading="lazy"></span> como si fueran nuestras y las llevamos hasta donde tu nueva vida te espera: en tu misma ciudad, en cualquier rincón de México o del otro lado de la <span class="u">frontera</span><span class="pill" aria-hidden="true"><img src="assets/img/003-whatsapp-image-20261203-044615.jpg" alt="" width="120" height="80" loading="lazy"></span>.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="svc section--dark" id="servicios" aria-labelledby="svc-title">
+  <div class="cut" aria-hidden="true"></div>
+  <div class="svc__stage" id="svcStage">
+    <div class="container svc__head">
+      <p class="label label--light mono" data-reveal="up">02 / SERVICIOS</p>
+      <h2 id="svc-title" data-reveal="up" style="--d:.08s">Todo lo que se mueve, lo movemos.</h2>
+    </div>
+    <div class="svc__viewport">
+      <div class="svc__track" id="svcTrack">
+        <article class="card" style="--n:0"><span class="card__n" aria-hidden="true">01</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20"/><path d="M14 27v26h36V27"/><path class="i-arrow" d="M22 42h20m-6-6 6 6-6 6"/></svg>
+          <h3>Mudanzas locales</h3><p>Dentro de la ciudad, sin improvisar. Llegamos, cargamos y te dejamos listo para estrenar casa.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar una mudanza local en Mexicali">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:1"><span class="card__n" aria-hidden="true">02</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g class="i-truck"><rect x="6" y="20" width="30" height="20" rx="2"/><path d="M36 26h10l8 8v6H36z"/><circle cx="18" cy="44" r="5"/><circle cx="46" cy="44" r="5"/></g><path d="M4 54h56" stroke-dasharray="4 6"/></svg>
+          <h3>Mudanzas nacionales</h3><p>De Mexicali a cualquier punto de la República. Tu casa completa en una sola ruta.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar una mudanza nacional desde Mexicali">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:2"><span class="card__n" aria-hidden="true">03</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><ellipse class="i-mer" cx="32" cy="32" rx="10" ry="22"/><ellipse class="i-mer m2" cx="32" cy="32" rx="10" ry="22"/><path d="M10 32h44M14 20h36M14 44h36"/></svg>
+          <h3>Mudanzas internacionales</h3><p>Cruzamos contigo hacia Estados Unidos. Tú empacas la ilusión; nosotros ponemos el camión.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar una mudanza internacional a Estados Unidos">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:3"><span class="card__n" aria-hidden="true">04</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g class="i-stamp"><rect x="22" y="6" width="20" height="9" rx="3"/><path d="M28 15v14h8V15"/><rect x="16" y="29" width="32" height="8" rx="3"/></g><path d="M12 52h40M18 46h28"/></svg>
+          <h3>Trámite aduanal</h3><p>El papeleo de la frontera deja de ser tu pendiente. Lo gestionamos para que cruces tranquilo.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero información sobre trámite aduanal">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:4"><span class="card__n" aria-hidden="true">05</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g class="i-a"><path d="M8 24h40m-8-8 8 8-8 8"/></g><g class="i-b"><path d="M56 42H16m8-8-8 8 8 8"/></g></svg>
+          <h3>Exportación e importación</h3><p>Tu mercancía y tus pertenencias moviéndose en regla de un país al otro.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar una exportación o importación">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:5"><span class="card__n" aria-hidden="true">06</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6v52M24 58h16"/><g class="i-sw"><path d="M32 12h18l6 6-6 6H32z"/></g><g class="i-sw i-sw2"><path d="M32 30H14l-6 6 6 6h18z"/></g></svg>
+          <h3>Expedición al interior del país</h3><p>Envíos hacia el interior de la República, directo a tu destino.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar un envío al interior de la República">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:6"><span class="card__n" aria-hidden="true">07</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><g class="i-box"><path d="M12 22 32 12l20 10v22L32 54 12 44z"/><path d="M12 22l20 10 20-10M32 32v22"/></g></svg>
+          <h3>Fletes y carga en general</h3><p>Si pesa, estorba o simplemente tiene que llegar a otro lado, lo movemos.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, quiero cotizar un flete o carga en general">Cotizar esto <span aria-hidden="true">→</span></a></article>
+        <article class="card" style="--n:7"><span class="card__n" aria-hidden="true">08</span>
+          <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="12" width="44" height="42" rx="3"/><g class="i-door"><rect x="14" y="16" width="36" height="34"/><path d="M14 24h36M14 32h36M14 40h36"/></g></svg>
+          <h3>Renta de mini-bodegas</h3><p>Un espacio para lo que todavía no tiene lugar. Guárdalo mientras decides.</p>
+          <a class="card__cta" href="#contacto" data-wa="Hola, me interesa rentar una mini-bodega">Cotizar esto <span aria-hidden="true">→</span></a></article>
+      </div>
+    </div>
+    <div class="svc__meter" aria-hidden="true"><span class="mono" id="svcCount">01/08</span><div class="svc__bar"><i id="svcBar"></i></div></div>
+  </div>
+</section>
+
+<!-- ============ IMAGEN QUE SE ABRE ============ -->
+<section class="expand" id="historia" aria-labelledby="expand-title">
+  <div class="expand__stage">
+    <div class="expand__media" id="expandMedia">
+      <img id="expandImg" src="https://images.pexels.com/photos/7464712/pexels-photo-7464712.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Cargador de mudanzas llevando un sillón por la calle" width="1600" height="1067" loading="lazy">
+      <div class="expand__shade"></div>
+    </div>
+    <div class="expand__chips" aria-hidden="true">
+      <span class="chip" data-par="0.5" style="--x:8%;--y:22%">Sillones</span>
+      <span class="chip" data-par="-0.35" style="--x:70%;--y:30%">Cajas</span>
+      <span class="chip" data-par="0.8" style="--x:52%;--y:68%">Cuidado</span>
+    </div>
+    <div class="expand__copy" id="expandCopy">
+      <h2 id="expand-title">Cada mueble tiene su historia. <span class="grad">Nosotros lo cargamos como tal.</span></h2>
+      <a class="btn btn--primary btn--lg" id="expandCta" href="#contacto" data-wa="Hola, quiero cotizar una mudanza con cuidado especial para mis muebles">Quiero que cuiden mis muebles así</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COBERTURA / RADAR ============ -->
+<section class="radar section--light grid-bg" id="cobertura" aria-labelledby="radar-title">
+  <div class="container radar__head">
+    <p class="label mono" data-reveal="up">03 / COBERTURA</p>
+    <h2 id="radar-title" data-reveal="up" style="--d:.08s">Del Centro de Mexicali al otro lado del mapa.</h2>
+  </div>
+  <div class="radar__scroll" id="radarScroll">
+    <div class="radar__stage">
+      <div class="radar__map">
+        <svg viewBox="0 0 600 600" id="radarSvg" role="img" aria-label="Mapa de cobertura: desde Mexicali hacia toda la República y Estados Unidos">
+          <g fill="none" stroke="#25336E">
+            <circle cx="300" cy="380" r="70" stroke-opacity=".35" stroke-dasharray="4 6"/>
+            <circle cx="300" cy="380" r="150" stroke-opacity=".25" stroke-dasharray="4 8"/>
+            <circle cx="300" cy="380" r="240" stroke-opacity=".18" stroke-dasharray="4 10"/>
+            <circle class="wave" cx="300" cy="380" r="240" stroke="#F05A22" stroke-width="2"/>
+            <circle class="wave w2" cx="300" cy="380" r="240" stroke="#F05A22" stroke-width="2"/>
+            <circle class="wave w3" cx="300" cy="380" r="240" stroke="#F05A22" stroke-width="2"/>
+          </g>
+          <g fill="none" stroke-width="4" stroke-linecap="round">
+            <circle id="rp0" class="rpath" cx="300" cy="380" r="44" stroke="#F05A22" pathLength="100"/>
+            <path id="rp1" class="rpath" d="M300 380 C330 460 420 500 500 540" stroke="#25336E" pathLength="100"/>
+            <path id="rp2" class="rpath" d="M300 380 C260 300 300 200 380 110" stroke="#F05A22" pathLength="100"/>
+          </g>
+          <circle cx="300" cy="380" r="9" fill="#F05A22"/><circle cx="300" cy="380" r="16" fill="none" stroke="#F05A22"/>
+          <text x="300" y="446" text-anchor="middle" class="rt">MEXICALI</text>
+          <circle cx="500" cy="540" r="7" fill="#25336E"/><text x="560" y="574" text-anchor="end" class="rt">RESTO DE LA REPÚBLICA</text>
+          <circle cx="380" cy="110" r="7" fill="#F05A22"/><text x="380" y="92" text-anchor="middle" class="rt">E.U.A.</text>
+          <g id="radarTruck" class="radar__dot"><circle r="11" fill="#fff" stroke="#F05A22" stroke-width="3"/><rect x="-5" y="-3.5" width="7" height="6" rx="1" fill="#25336E"/><rect x="2" y="-1.5" width="4" height="4" fill="#F05A22"/></g>
+        </svg>
+      </div>
+      <ol class="radar__chapters" id="radarChapters">
+        <li class="chap is-active"><h3>En tu ciudad</h3><p>Mudanzas y fletes locales, puerta a puerta.</p></li>
+        <li class="chap"><h3>En toda la República</h3><p>Desde Mexicali hacia el interior del país. Un solo contacto de principio a fin.</p></li>
+        <li class="chap"><h3>En Estados Unidos</h3><p>Cruzamos la frontera contigo: exportación, importación y trámite aduanal.</p></li>
+      </ol>
+    </div>
+  </div>
+  <div class="container radar__foot"><a class="btn btn--primary btn--lg" href="#contacto" data-wa="Hola, quiero cotizar un traslado. Les cuento a dónde voy:" data-reveal="up">Clic aquí y cuéntanos a dónde vas</a></div>
+</section>
+
+<!-- ============ FLOTA ============ -->
+<section class="fleet section--dark blueprint" id="flota" aria-labelledby="fleet-title">
+  <div class="cut" aria-hidden="true"></div>
+  <svg class="fleet__outline" viewBox="0 0 520 220" aria-hidden="true"><path id="fleetOutline" pathLength="1" d="M20 40Q20 30 30 30H340Q350 30 350 40V160H20Z M360 60H455Q480 60 492 92L505 128Q508 140 508 150V160H360Z M372 72H448Q462 72 470 94L476 110H372Z M20 160H508V172H20Z M148 182A28 28 0 1 0 92 182A28 28 0 1 0 148 182Z M458 182A28 28 0 1 0 402 182A28 28 0 1 0 458 182Z"/></svg>
+  <div class="container fleet__grid">
+    <div class="fleet__copy">
+      <p class="label label--light mono" data-reveal="up">04 / FLOTA</p>
+      <h2 id="fleet-title" data-reveal="up" style="--d:.08s">Un camión grande para una mudanza completa.</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Caja cerrada, cabina y espacio para llevar la casa entera, no solo unas cuantas cajas.</p>
+      <ul class="checks" data-reveal="up" style="--d:.24s">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Caja cerrada para tus muebles</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Equipo para cargar y descargar</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>Camión de mudanzas grande, sin improvisar</li>
+      </ul>
+      <a class="btn btn--primary btn--lg" href="#contacto" data-wa="Hola, quiero cotizar una mudanza con su camión de caja cerrada" data-reveal="up" style="--d:.32s">Quiero este camión para mi mudanza</a>
+    </div>
+    <div class="fleet__visual" data-reveal="scale">
+      <div class="tilt" id="fleetTilt">
+        <img src="assets/img/004-whatsapp-image-20261203-044729.jpg" alt="Camión de mudanzas de caja cerrada de Mudanzas Internacionales" width="389" height="436" loading="lazy">
+        <div class="tilt__glow"></div>
+        <svg class="fleet__notes" viewBox="0 0 390 436" aria-hidden="true">
+          <g class="note" fill="none" stroke="#F05A22" stroke-width="1.5"><path pathLength="1" d="M20 120H150L190 160"/><circle cx="190" cy="160" r="5" fill="#F05A22"/></g>
+          <text x="20" y="110" class="nt">01 CAJA CERRADA</text>
+          <g class="note n2" fill="none" stroke="#F05A22" stroke-width="1.5"><path pathLength="1" d="M370 300H270L240 270"/><circle cx="240" cy="270" r="5" fill="#F05A22"/></g>
+          <text x="370" y="320" text-anchor="end" class="nt">02 CABINA</text>
+        </svg>
+      </div>
+      <div class="ribbon mono" aria-hidden="true"><div><span>CAMIÓN GRANDE · CAJA CERRADA · </span><span>CAMIÓN GRANDE · CAJA CERRADA · </span><span>CAMIÓN GRANDE · CAJA CERRADA · </span><span>CAMIÓN GRANDE · CAJA CERRADA · </span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINI-BODEGAS ============ -->
+<section class="store section--light" id="bodegas" aria-labelledby="store-title">
+  <div class="container store__grid">
+    <div class="store__photo" data-reveal="up">
+      <div class="store__frame"><img id="storeImg" src="https://images.pexels.com/photos/7464682/pexels-photo-7464682.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Mudancero con cajas de cartón selladas" width="1000" height="1500" loading="lazy"></div>
+    </div>
+    <div class="store__body">
+      <p class="label mono" data-reveal="up">05 / MINI-BODEGAS</p>
+      <h2 id="store-title" data-reveal="up" style="--d:.08s">¿Aún no tiene lugar? Guárdalo con nosotros.</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Renta de mini-bodegas para tus muebles, cajas o mercancía mientras llega el día de la entrega. Pregúntanos por tamaños y disponibilidad.</p>
+      <div class="doors" id="doors" aria-hidden="true">
+        <div class="door" style="--i:0"><span class="door__p"><b>01</b></span></div><div class="door" style="--i:1"><span class="door__p"><b>02</b></span></div><div class="door" style="--i:2"><span class="door__p"><b>03</b></span></div><div class="door" style="--i:3"><span class="door__p"><b>04</b></span></div>
+        <div class="door" style="--i:4"><span class="door__p"><b>05</b></span></div><div class="door" style="--i:5"><span class="door__p"><b>06</b></span></div><div class="door" style="--i:6"><span class="door__p"><b>07</b></span></div><div class="door" style="--i:7"><span class="door__p"><b>08</b></span></div>
+        <div class="door" style="--i:8"><span class="door__p"><b>09</b></span></div><div class="door" style="--i:9"><span class="door__p"><b>10</b></span></div><div class="door" style="--i:10"><span class="door__p"><b>11</b></span></div><div class="door" style="--i:11"><span class="door__p"><b>12</b></span></div>
+      </div>
+      <a class="btn btn--primary btn--lg" href="#contacto" data-wa="Hola, me interesa rentar una mini-bodega" data-reveal="up">Quiero mi mini-bodega</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="process section--paper" id="proceso" aria-labelledby="proc-title">
+  <div class="container process__grid">
+    <div class="process__side">
+      <p class="label mono" data-reveal="up">06 / PROCESO</p>
+      <h2 id="proc-title" data-reveal="up" style="--d:.08s">Tu mudanza, en cinco paradas.</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Sin vueltas ni sorpresas: así viaja tu mudanza desde el primer mensaje hasta tu puerta.</p>
+      <a class="btn btn--primary btn--lg" href="#contacto" data-reveal="up" style="--d:.24s">Clic aquí y empecemos</a>
+    </div>
+    <ol class="steps" id="steps">
+      <svg class="route" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0V100" class="route__bg"/><path d="M12 0V100" class="route__fill" id="routeFill" pathLength="1"/></svg>
+      <span class="route__truck" id="routeTruck" data-mini aria-hidden="true"></span>
+      <li class="step" data-reveal="right"><span class="step__node" aria-hidden="true"></span><div class="step__card"><span class="mono step__n">PARADA 1</span><h3>Cuéntanos qué mueves</h3><p>Por WhatsApp, llamada o formulario: origen, destino y fecha.</p></div></li>
+      <li class="step" data-reveal="right"><span class="step__node" aria-hidden="true"></span><div class="step__card"><span class="mono step__n">PARADA 2</span><h3>Recibe tu cotización</h3><p>Con tus datos armamos la propuesta para tu mudanza o flete.</p></div></li>
+      <li class="step" data-reveal="right"><span class="step__node" aria-hidden="true"></span><div class="step__card"><span class="mono step__n">PARADA 3</span><h3>Cargamos con cuidado</h3><p>Nuestro equipo sube tus cosas al camión; lo pesado nos toca a nosotros.</p></div></li>
+      <li class="step" data-reveal="right"><span class="step__node" aria-hidden="true"></span><div class="step__card"><span class="mono step__n">PARADA 4</span><h3>Cruzamos y trasladamos</h3><p>Ruta local, nacional o hacia E.U.A., con trámite aduanal cuando haga falta.</p></div></li>
+      <li class="step" data-reveal="right"><span class="step__node" aria-hidden="true"></span><div class="step__card"><span class="mono step__n">PARADA 5</span><h3>Entregamos en tu nuevo hogar</h3><p>Descargamos en destino y listo: a estrenar.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ POR QUÉ / BENTO ============ -->
+<section class="why section--light" id="porque" aria-labelledby="why-title">
+  <div class="container">
+    <p class="label mono" data-reveal="up">07 / POR QUÉ NOSOTROS</p>
+    <h2 id="why-title" data-reveal="up" style="--d:.08s">Más que un camión: un equipo que te acompaña.</h2>
+    <div class="bento" id="bento">
+      <article class="tile tile--a" data-stagger data-i="0"><div class="stamp" aria-hidden="true">TRÁMITE ADUANAL</div><h3>Frontera sin dolor de cabeza</h3><p>Trámite aduanal, importación y exportación con un equipo que se encarga del papeleo.</p></article>
+      <article class="tile tile--b" data-stagger data-i="1"><div class="chat" aria-hidden="true"><p class="chat__me" id="chatMe"></p><p class="chat__them" id="chatThem"></p></div><h3>Un solo contacto</h3></article>
+      <article class="tile tile--c" data-stagger data-i="2"><div class="globe" aria-hidden="true"><i></i><i></i><i></i></div><h3>Local, nacional, internacional</h3></article>
+      <article class="tile tile--d" data-stagger data-i="3"><div class="tile__truck" data-mini aria-hidden="true"></div><h3>Camión grande, caja cerrada</h3></article>
+      <article class="tile tile--e" data-stagger data-i="4"><div class="minidoors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3>Mini-bodegas cuando las necesites</h3></article>
+      <article class="tile tile--f" data-stagger data-i="5"><h3>¿Hablamos?</h3><a class="btn btn--dark" href="#contacto" data-wa="Hola, quiero cotizar mi mudanza">Escríbenos por WhatsApp</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SEDE ============ -->
+<section class="sede section--charcoal damask" id="sede" aria-labelledby="sede-title">
+  <div class="cut" aria-hidden="true"></div>
+  <svg class="sede__streets" viewBox="0 0 600 400" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><path d="M0 80H600M0 180H600M0 290H600M110 0V400M260 0V400M420 0V400M540 0V400"/><path d="M0 360 600 40" stroke-opacity=".3"/></g><circle class="pinwave" cx="420" cy="180" r="12" fill="none" stroke="#F05A22" stroke-width="2"/><circle class="pinwave pw2" cx="420" cy="180" r="12" fill="none" stroke="#F05A22" stroke-width="2"/><circle cx="420" cy="180" r="6" fill="#F05A22"/></svg>
+  <div class="container">
+    <p class="label label--light mono" data-reveal="up">08 / SEDE</p>
+    <h2 id="sede-title" data-reveal="up" style="--d:.08s">Visítanos en el Centro de Mexicali.</h2>
+    <div class="sede__stage">
+      <div class="sede__img" id="sedeImg" data-reveal="up">
+        <img id="sedeImgEl" src="assets/img/003-whatsapp-image-20261203-044615.jpg" alt="Fachada de Mudanzas Internacionales con el letrero de Fletes y Mudanzas en el Centro de Mexicali" width="1600" height="900" loading="lazy">
+        <span class="scan" aria-hidden="true"></span>
+      </div>
+      <div class="sede__card glass" data-reveal="up" style="--d:.12s">
+        <p class="sede__addr">Calle Pedro F. Pérez #351, Zona Centro, Mexicali, Baja California</p>
+        <ul class="sede__list">
+          <li><span class="mono">TELÉFONOS</span><span><a href="tel:+526865542700">686 554 2700</a> · <a href="tel:+526865542701">686 554 2701</a> · <a href="tel:+526865542702">686 554 2702</a> · <a href="tel:+526861213397">686 121 3397</a></span></li>
+          <li data-hide-nowa><span class="mono">WHATSAPP</span><span><a href="#contacto" data-wa="Hola, quiero cotizar mi mudanza">686 229 7174</a></span></li>
+          <li><span class="mono">CORREO</span><span><a href="mailto:mudanzasinternacionalesmxl@gmail.com">mudanzasinternacionalesmxl@gmail.com</a></span></li>
+          <li><span class="mono">REDES</span><span><a href="https://www.facebook.com/mudanzasInternacionales" target="_blank" rel="noopener">Síguenos en Facebook</a></span></li>
+        </ul>
+        <div class="sede__btns">
+          <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Calle+Pedro+F.+Perez+351+Zona+Centro+Mexicali+Baja+California" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--ghost" href="tel:+526865542700">Llamar al 686 554 2700</a>
+        </div>
+        <p class="sede__note">Escríbenos antes de venir y confirma tu visita.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq section--light" id="faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <div>
+      <p class="label mono" data-reveal="up">09 / PREGUNTAS</p>
+      <h2 id="faq-title" data-reveal="up" style="--d:.08s">Lo que más nos preguntan.</h2>
+      <a class="btn btn--primary btn--lg faq__cta" href="#contacto" data-wa="Hola, tengo una duda sobre una mudanza" data-reveal="up" style="--d:.16s">¿Otra duda? Escríbenos</a>
+    </div>
+    <div class="faq__list" id="faqList">
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a1" id="q1"><span>¿Hacen mudanzas a Estados Unidos?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a1" role="region" aria-labelledby="q1"><div><p>Sí. Atendemos servicios internacionales, nacionales y locales, en toda la República y en E.U.A.</p></div></div></div>
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a2" id="q2"><span>¿Se encargan del trámite aduanal?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a2" role="region" aria-labelledby="q2"><div><p>Sí, ofrecemos trámite aduanal, además de exportación e importación. Cuéntanos qué vas a mover y te orientamos.</p></div></div></div>
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a3" id="q3"><span>¿Cuánto cuesta una mudanza?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a3" role="region" aria-labelledby="q3"><div><p>Depende de la distancia, el volumen y el tipo de servicio. Cuéntanos tu caso por WhatsApp y te cotizamos.</p></div></div></div>
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a4" id="q4"><span>¿Mueven carga que no es mudanza?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a4" role="region" aria-labelledby="q4"><div><p>Sí: fletes, carga en general y expedición al interior del país.</p></div></div></div>
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a5" id="q5"><span>¿Rentan mini-bodegas?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a5" role="region" aria-labelledby="q5"><div><p>Sí. Escríbenos para conocer tamaños y disponibilidad.</p></div></div></div>
+      <div class="qa" data-reveal="up"><h3><button class="qa__q" aria-expanded="false" aria-controls="a6" id="q6"><span>¿Dónde están?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="a6" role="region" aria-labelledby="q6"><div><p>En Calle Pedro F. Pérez #351, Zona Centro, Mexicali, Baja California.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="contact section--dark damask" id="contacto" aria-labelledby="contact-title">
+  <div class="cut" aria-hidden="true"></div>
+  <div class="contact__glow" aria-hidden="true"></div>
+  <div class="contact__big" id="contactBig" aria-hidden="true"><span>COTIZA TU MUDANZA · COTIZA TU MUDANZA ·</span></div>
+  <div class="container contact__grid">
+    <div class="contact__intro">
+      <p class="label label--light mono" data-reveal="up">10 / CONTACTO</p>
+      <h2 id="contact-title" data-reveal="up" style="--d:.08s">¿Listo para mover tu vida?</h2>
+      <p class="lead" data-reveal="up" style="--d:.16s">Llena lo que sepas y abrimos WhatsApp con tu mensaje ya armado.</p>
+      <p class="contact__tel" data-reveal="up" style="--d:.24s"><a href="tel:+526865542700" class="mono">686 554 2700</a> · <a href="mailto:mudanzasinternacionalesmxl@gmail.com" class="mono">mudanzasinternacionalesmxl@gmail.com</a></p>
+    </div>
+    <form class="form glass" id="quoteForm" novalidate data-reveal="up" style="--d:.12s">
+      <div class="field"><input id="f-nombre" name="nombre" type="text" placeholder=" " autocomplete="name" required><label for="f-nombre">Nombre *</label><small class="err" id="e-nombre"></small></div>
+      <div class="field"><input id="f-tel" name="tel" type="tel" placeholder=" " autocomplete="tel" inputmode="tel"><label for="f-tel">Teléfono</label><small class="err" id="e-tel"></small></div>
+      <div class="field field--full filled"><select id="f-servicio" name="servicio" required>
+        <option value="" selected disabled>Elige una opción</option>
+        <option>Mudanza local</option><option>Mudanza nacional</option><option>Mudanza internacional (E.U.A.)</option><option>Trámite aduanal</option><option>Exportación / importación</option><option>Flete o carga en general</option><option>Mini-bodega</option><option>No estoy seguro</option>
+      </select><label for="f-servicio">Servicio *</label><small class="err" id="e-servicio"></small></div>
+      <div class="field"><input id="f-origen" name="origen" type="text" placeholder=" "><label for="f-origen">Origen</label></div>
+      <div class="field"><input id="f-destino" name="destino" type="text" placeholder=" "><label for="f-destino">Destino</label></div>
+      <div class="field field--full filled"><input id="f-fecha" name="fecha" type="date"><label for="f-fecha">Fecha estimada</label></div>
+      <div class="field field--full"><textarea id="f-detalles" name="detalles" rows="3" placeholder=" "></textarea><label for="f-detalles">Detalles</label></div>
+      <button class="btn btn--primary btn--lg field--full" type="submit" id="formBtn"><span>Listo, quiero mi cotización</span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="roadway" id="roadway" aria-hidden="true"><div class="roadway__truck" id="roadTruck"></div><div class="roadway__line"></div></div>
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="brand__plate"><img src="assets/logo.png" alt="Logo de Mudanzas Internacionales" width="61" height="30" loading="lazy"></span>
+        <p class="footer__name">Mudanzas Internacionales</p>
+        <p class="footer__small">Fletes y mudanzas desde Mexicali, B.C.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pie de página"><a href="#servicios">Servicios</a><a href="#cobertura">Cobertura</a><a href="#flota">Flota</a><a href="#bodegas">Mini-bodegas</a><a href="#proceso">Proceso</a><a href="#sede">Sede</a><a href="#faq">Preguntas</a></nav>
+      <address class="footer__contact">
+        <a href="tel:+526865542700">686 554 2700</a><a href="tel:+526865542701">686 554 2701</a><a href="tel:+526865542702">686 554 2702</a><a href="tel:+526861213397">686 121 3397</a>
+        <a href="mailto:mudanzasinternacionalesmxl@gmail.com">mudanzasinternacionalesmxl@gmail.com</a>
+        <a href="https://www.facebook.com/mudanzasInternacionales" target="_blank" rel="noopener">Facebook</a>
+        <span>Calle Pedro F. Pérez #351, Zona Centro, Mexicali, Baja California</span>
+      </address>
+    </div>
+    <div class="container footer__bottom"><p>© 2026 Mudanzas Internacionales · Mexicali, B.C.</p><a href="#top">Volver arriba ↑</a></div>
+  </footer>
+</section>
+</main>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="wa" id="waFloat" href="#contacto" data-wa="Hola, quiero cotizar mi mudanza" aria-label="Escribir por WhatsApp">
+  <span class="wa__label" id="waLabel">¿Cotizamos tu mudanza?</span>
+  <span class="wa__btn"><i class="wa__ring"></i><i class="wa__ring r2"></i>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.02 3C8.84 3 3.02 8.82 3.02 16c0 2.3.6 4.54 1.74 6.52L3 29l6.65-1.74A12.95 12.95 0 0 0 16.02 29C23.2 29 29 23.18 29 16S23.2 3 16.02 3Zm0 23.7c-1.95 0-3.86-.53-5.52-1.52l-.4-.23-3.95 1.03 1.05-3.85-.26-.4A10.67 10.67 0 0 1 5.3 16c0-5.9 4.8-10.7 10.72-10.7 5.9 0 10.7 4.8 10.7 10.7s-4.8 10.7-10.7 10.7Zm5.87-8c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.5-.16-.72.17-.22.32-.84 1.04-1.03 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.9-1.8-2.22-.18-.32-.02-.5.14-.66.15-.14.32-.38.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.63-.52-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68 0 1.58 1.15 3.1 1.31 3.32.16.21 2.26 3.45 5.47 4.84.76.33 1.36.52 1.82.67.77.24 1.46.2 2.01.12.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.3-.21-.62-.37Z"/></svg>
+  </span>
+</a>
+
+</body>
+</html>
